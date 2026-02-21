@@ -1,0 +1,147 @@
+\chapter{Introduzione alla relatività}
+
+La relatività ristretta nasce dal tentativo di recuperare il principio di relatività proposto da Galileo: questo ha portato, nell'inizio del Novecento, ad una riformulazione
+della Meccanica che indichiamo oggi con il nome di \emph{Relatività}.
+
+\section{Sistemi di riferimento}
+
+Un concetto fondamentale nelle Meccanica è il concetto di \emph{sistema di riferimento}, che possiamo definire come un insieme di orologi e di coordiante che ci permettono di descrivere
+cosa accade in un punto ad un determinato istante di tempo. Ciò che "accade" è quello che noi chiamiamo \emph{evento}: per ora, supponiamo che l'evento sia un qualcosa che accade \textbf{indipendentemente}
+dalla scelta di coordinate che noi "diamo". Un osservatore fermo $K$ e un osservatore $K'$ in moto rispetto a $K$ daranno una descrizione, in termini di coordinate, che sarà diversa, ma l'evento è un qualcosa che
+"accade" indiscutibilmente, indipendetemente dalla differenti descrizioni (in termini di coordinate) che i due danno.
+
+
+Fra i vari possibili sistemi di riferimento, noi vogliamo considerare i sistemi di riferimento \emph{inerziali}, ovvero quelli per cui vale il primo principio della dinamica, in cui un corpo non soggetto a forze esterne
+o la cui risultante delle forze è zero permane nel suo stato di moto rettilineo uniforme. Inoltre, ragionando in termini di Meccanica newtoniana, un corpo soggetto ad una forza conservativa, ovvero per cui risulta che
+$$
+    \vec{F} = - \vec{\nabla} U,
+$$
+stiamo involontariamente affermando che la propagazione dei segnali è \emph{istantanea}: se avviene una variazione del valore del potenziale, il cambiamento si riflette istantaneamente in tutti i corpi che sono soggetti a tale potenziale.
+I vari esperimenti che confermano la teoria di Maxwell\footnote{si pensi all'esperimento di Michelson-Morley}, tuttavia, mostrano che esiste una velocità \emph{limite} e \emph{indipendentemente} dal sistema di riferimento scelto. Questo ci porta 
+a dire che le trasformazioni di Galileo che, nel caso di un boost lungo l'asse $\hat{x}$, si riducono a
+$$
+    \begin{cases}
+        t' = t \\
+        x' = x - vt \\
+        y' = y \\
+        z' = z
+    \end{cases},
+$$
+non siano più sufficienti a descrivere il passaggio fra sistemi di riferimento inerziali nel limite di velocità $v \sim c$. Questo, inoltre, ci impone che anche il tempo si debba "mescolare" con le altre coordinate.
+
+\subsection{Derivazioni delle trasformazioni di Lorentz}
+
+Le richieste "ragionevoli" che richiediamo alle trasformazioni fra sistemi di riferimento sono le seguenti:
+\begin{enumerate}[label=\protect\circled{\arabic*}]
+    \item rispettino l'isotropia e l'omogeneità del tempo;
+    \item fissano la velocità della luce in tutti i sistemi di riferimento;
+    \item la composizioni di due trasformazioni dev'essere a sua volta una trasformazione, ovvero le trasformazioni hanno la struttura di gruppo;
+    \item mandano in "rette" in "rette".
+\end{enumerate}
+\begin{remark}
+    La $\circled{4}$ può essere la richiesta più inusuale, tuttavia è giustificata osservando che se consideriamo una particella che si muove di moto rettilineo uniforme con velocità $\vec{v}$, allora si
+    ha che la sua legge oraria è data da
+    $$
+        \vec{x}(t) = \vec{x_0} + \vec{v} t
+    $$
+    con $\vec{x_0} \in E_3$ (spazio euclideo tridimensionale). Quando passiamo in un altro sistema di riferimento inerziale, allora il suo moto apparirà nell'altro sistema di riferimento inerziale, in virtù del primo principio della dinamica, come
+    $$
+        \vec{x}'(t) = \vec{x_0}' + \vec{v}' t,
+    $$
+    ovvero sempre come una retta. Cerchiamo, quindi, delle trasformazioni che preservino queste rette e, in generale, si può mostrare che la trasformazione lineare più generale che manda rette in rette è una \emph{trasformazione conforme} appartente al \emph{gruppo di Mobi\"us}\footnote{per una dimostrazione di questo fatto, si rimanda al corso della Normale di Superfici e Analisi Complessa del secondo anno} e avrà la seguente forma:
+    \begin{equation} \label{eq:trasf_conforme}
+        (x')_i = \frac{at + bx + cy + dz + e}{ft + gx + hy + iz + d}, \, i \in \{1, 2, 3\},
+    \end{equation}
+    tuttavia questa trasformazione, sebbene preservi le rette, può mandare punti al finito in punti all'infinito, che non è fisico. Per riggettare questa possibilità è, allora, necessario imporre che $f = g = h = i = 0$ e $d \neq 0$, quindi la trasformazione conforme si  riduce a
+    $$
+        (x')_i = \frac{at + bx + cy + dz + e}{d}, \, i \in \{0, 1, 2, 3 \},
+    $$
+    ovvero ad semplice trasformazione lineare.
+\end{remark}
+Consideriamo un sistema $K$ e un sistema $K'$ in moto rispetto a $K$: in virtù delle considerazioni fatte sopra, abbiamo che le trasformazioni cercate devono avere la seguente forma
+\begin{equation} \label{eq:trasf_lin}
+    \begin{cases}
+        t' = \Lambda_{tt} t + \Lambda_{tx} x + \Lambda_{ty} y + \Lambda_{tz} z + t_0 \\
+        x' = \Lambda_{xt} t + \Lambda_{xx} x + \Lambda_{xy} y + \Lambda_{xz} z + x_0 \\
+        y' = \Lambda_{yt} t + \Lambda_{yx} x + \Lambda_{yy} y + \Lambda_{yz} z + y_0 \\
+        z' = \Lambda_{zt} t + \Lambda_{zx} x + \Lambda_{zy} y + \Lambda_{zz} z + z_0
+    \end{cases},
+\end{equation}
+e imponendo che a $t=0$ le origini dei due sistemi di riferimento debbano coincidere, si ricava che $t_0 = x_0 = y_0 = z_0 = 0$. Vediamo che i punti in quiete di $K$ hanno uguale velocità in $K'$: infatti, si noti che se $\vec{x}(t) = \vec{x_0}$ è la legge oraria di uno dei punti in quiete, allora $d \vec{x} = \vec{0}$, quindi $d\vec{x'} = \frac{\partial x'}{\partial t} dt$ e $dt' = \frac{\partial t'}{\partial t} dt$ e ciò implica che
+
+\begin{equation} \label{eq:vel_or} 
+\frac{d \vec{x}'}{dt'} = \frac{\Lambda_{xt}dt}{\Lambda_{tt}dt} = \text{costante}, 
+\end{equation}
+
+grazie alla linearità della trasformazione. E', quindi, ben definita la velocità relativa fra i due sistemi. \\
+Sfruttiamo, adesso, la possibilità dei due sistemi di riferimento di poter effettuare delle rotazioni rispetto ai loro assi, in maniera tale che la velocità relativa sia diretta lungo l'asse $x$: questo, ancora, non fissa completamente i sistemi di riferimento siccome possiamo ruotare attorno ai loro assi attorno all'asse $x$. Osserviamo, quindi, che l'isotropia dello spazio è rotta esplicitamente per la presenza di una velocità relativa fra i due sistemi, tuttavia la trasformazione fra i due sistemi deve rimane invarianta se entrambi i due sistemi
+ruotano per uno stesso angolo e se vengono invertiti, per entrambi i sistemi di riferimento, la direzione degli assi $x$ e anche il modulo della velocità relativa. \\
+Possiamo immaginare, a questo punto, di fare una rotazione attorno all'asse $x$ di $\pi$, in modo tale che $y, z, y'$ e $z'$ cambino di segno: segue necessariamente, se la trasformazione rimane invariata, che solo i due blocchi $2 \times 2$ sulla diagonale siano diversi da $0$, siccome si ha che
+
+\begin{equation}
+\begin{cases}
+        t' = \Lambda_{tt} t + \Lambda_{tx} x + \Lambda_{ty} y + \Lambda_{tz} z = \Lambda_{tt} t + \Lambda_{tx} x - \Lambda_{ty} y - \Lambda_{tz} z \stackrel{\text{per l'arb. di } y, z}{\implies} \Lambda_{ty} = \Lambda_{tz} = 0, \\
+        x' = \Lambda_{xt} t + \Lambda_{xx} x + \Lambda_{xy} y + \Lambda_{xz} z = \Lambda_{xt} t + \Lambda_{xx} x - \Lambda_{xy} y - \Lambda_{xz} z \stackrel{\text{per l'arb. di } y, z}{\implies} \Lambda_{xy} = \Lambda_{xz} = 0, \\
+        -y' = \Lambda_{yt} t + \Lambda_{yx} x - \Lambda_{yy} y - \Lambda_{yz} z =- \Lambda_{yt} t - \Lambda_{yx} x - \Lambda_{yy} y - \Lambda_{yz} z \stackrel{\text{per l'arb. di } y,z}{\implies} \\
+        \begin{split}
+            \stackrel{\text{per l'arb. di } y, z}{\implies} \Lambda_{yt} = \Lambda_{yx} = 0, \\
+        \end{split} \\
+        -z' =  \Lambda_{zt} t + \Lambda_{zx} x - \Lambda_{zy} y - \Lambda_{zz} z = -\Lambda_{zt} t - \Lambda_{zx} x - \Lambda_{zy} y - \Lambda_{zz} z \stackrel{\text{per l'arb. di } y, z}{\implies} \\
+        \begin{split}
+            \stackrel{\text{per l'arb. di } y, z}{\implies} \Lambda_{zt} = \Lambda_{zx} = 0,
+        \end{split}
+\end{cases}.
+\end{equation}
+A questo punto, possiamo ruotare gli assi in maniera tale che l'asse $y$ diventi $y'$: questo implica necessariamente che anche $z$ diventi $z'$, altrimenti si romperebbe ulteriormente l'isotropia residua (se così non fosse, infatti, si romperebbe la simmetria di parità). Procedendo come sopra, mandando $y \to -y$ e $y' \to -y'$ si ottiene che
+\begin{equation}
+    -y' = -\Lambda_{yy} y + \Lambda_{yz} z = -\Lambda_{yy} y - \Lambda_{yz} z \implies \Lambda_{yz} = 0,
+\end{equation}
+mentre mandando $z \to -z$ e $z' \to -z'$ si ha che
+\begin{equation}
+    -z' = +\Lambda_{zy} y - \Lambda_{zz} z = - \Lambda_{zy} y - \Lambda_{zz} z \implies \Lambda_{zy} = 0.
+\end{equation}
+Otteniamo quindi che le trasformazioni in \ref{eq:trasf_lin} si riducono a
+\begin{equation}
+    \begin{cases}
+        t' = \Lambda_{tt}(v) t + \Lambda_{tx}(v) x \\
+        x' = \Lambda_{xt}(v) t + \Lambda_{xx}(v) x \\
+        y' = \Lambda_{yy}(v) y, \\
+        z' = \Lambda_{zz}(v) z,
+    \end{cases},
+\end{equation}
+dove abbiamo esplicitato, a questo punto, la dipendenza dei coefficienti da $v$. Osserviamo che, per $x \to -x$, $x' \to -x'$ (invertiamo gli assi) e $v \to -v$, allora
+\begin{equation}
+    -x' = \Lambda_{xt}(-v) t - \Lambda_{xx}(-v) x = - \Lambda_{xt}(v) t - \Lambda_{xx}(v) x \implies \begin{cases} \Lambda_{xt}(-v) = - \Lambda_{xt}(v) \\ \Lambda_{xx}(-v) = \Lambda_{xx}(v) \end{cases}
+\end{equation}
+e
+\begin{equation}
+    t' = \Lambda_{tt}(-v) - \Lambda_{tx}(-v) x = \Lambda_{tt}(v) t + \Lambda_{tx}(v) x \implies \begin{cases}
+        \Lambda_{tt}(-v) = \Lambda_{tt}(v) \\
+        -\Lambda_{tx}(-v) = \Lambda_{tx}(v) 
+    \end{cases}
+\end{equation}
+A questo punto, si nota che la legge oraria in $K$ dell'origine di $K'$ è pari a $x = vt$, tuttavia $x' = 0$, dunque si ha che
+\begin{equation} \label{eq:coeff}
+    x' = 0 = \Lambda_{xt}(v) t + \Lambda_{xx}(v) vt \implies \Lambda_{xt}(v) = - v \Lambda_{xx}(v),
+\end{equation}
+allo stesso modo abbiamo che l'origine di $K$, rispetto a $K'$, appare muoversi con una certa linea come avevamo visto in $\ref{eq:vel_or}$, quindi
+\begin{equation} \label{eq:lin_oraria_x}
+    x' = \frac{\Lambda_{xt}(v)}{\Lambda_{tt}(v)}t' = w(v)t'.
+\end{equation}
+Di questa funzione $w(v)$ sappiamo che
+\begin{enumerate}[label=\protect\circled{\arabic*}]
+    \item $w$ dev'essere una funzione universale, in virtù del principio di relatività;
+    \item $w(w(v)) = v$, ovvero $w^{-1} = w$;
+    \item $w(-v) = \frac{\Lambda_{xt}(-v)}{\Lambda_{tt}(-v)} = - \frac{\Lambda_{xt}(v)}{\Lambda_{tt}(v)} = - w(v)$, ovvero $w$ è dispari.
+\end{enumerate}
+
+Se ammettiamo che questa $\omega$ sia continua, l'unica possibilità è che $w(v) = \pm v$, ma si osserva che se $w(v) = v$ allora segue dalla \ref{eq:coeff} unita alla \ref{eq:lin_oraria_x}
+che
+\begin{equation}
+    \frac{\Lambda_{xt}(v)}{\Lambda_{tt}(v)} = \frac{-v \Lambda_{xx}(v)}{\Lambda_{tt}(v)} = v \implies \Lambda_{tt}(v) = - \Lambda_{xx}(v),
+\end{equation}
+che è incompatibile col fatto che le trasformazioni, per $v \to 0$, tendano all'identità. Otteniamo quindi che
+\begin{equation}
+    \Lambda_{tt}(v) = \Lambda_{xx}(v),
+\end{equation}
+e la trasformazione inversa, per il ragionamento fatto sopra, si ottiene mandando $v \to -v$
