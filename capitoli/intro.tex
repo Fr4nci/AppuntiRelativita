@@ -28,12 +28,17 @@ $$
     \end{cases},
 $$
 non siano più sufficienti a descrivere il passaggio fra sistemi di riferimento inerziali nel limite di velocità $v \sim c$. Questo, inoltre, ci impone che anche il tempo si debba "mescolare" con le altre coordinate.
+Sperimentalmente, si osserva la conservazione dell'invarianza della velocità della luce: questo si riflette pure nel fatto che la quantità
+$$
+    \Delta s^2 = c^2 t^2 - |\vec{x}|^2
+$$
+assuma lo stesso identico valore.
 
-\subsection{Derivazioni delle trasformazioni di Lorentz}
+\subsection{$\ast \ast$Derivazioni delle trasformazioni di Lorentz}
 
 Le richieste "ragionevoli" che richiediamo alle trasformazioni fra sistemi di riferimento sono le seguenti:
 \begin{enumerate}[label=\protect\circled{\arabic*}]
-    \item rispettino l'isotropia e l'omogeneità del tempo;
+    \item rispettino l'isotropia e l'omogeneità dello spazio;
     \item fissano la velocità della luce in tutti i sistemi di riferimento;
     \item la composizioni di due trasformazioni dev'essere a sua volta una trasformazione, ovvero le trasformazioni hanno la struttura di gruppo;
     \item mandano in "rette" in "rette".
@@ -129,7 +134,7 @@ allo stesso modo abbiamo che l'origine di $K$, rispetto a $K'$, appare muoversi 
     x' = \frac{\Lambda_{xt}(v)}{\Lambda_{tt}(v)}t' = w(v)t'.
 \end{equation}
 Di questa funzione $w(v)$ sappiamo che
-\begin{enumerate}[label=\protect\circled{\arabic*}]
+\begin{enumerate}
     \item $w$ dev'essere una funzione universale, in virtù del principio di relatività;
     \item $w(w(v)) = v$, ovvero $w^{-1} = w$;
     \item $w(-v) = \frac{\Lambda_{xt}(-v)}{\Lambda_{tt}(-v)} = - \frac{\Lambda_{xt}(v)}{\Lambda_{tt}(v)} = - w(v)$, ovvero $w$ è dispari.
@@ -144,4 +149,94 @@ che è incompatibile col fatto che le trasformazioni, per $v \to 0$, tendano all
 \begin{equation}
     \Lambda_{tt}(v) = \Lambda_{xx}(v),
 \end{equation}
-e la trasformazione inversa, per il ragionamento fatto sopra, si ottiene mandando $v \to -v$
+riducendo le nostre trasformazioni alla seguente forma
+\begin{equation}
+    \begin{cases}
+        t' = \Lambda_{tt}(v)t + \Lambda_{tx}(v)x \\
+        x' = \Lambda_{tt}(v)(x - vt) \\
+        y' = \Lambda_{yy}(v) y, \\
+        z' = \Lambda_{zz}(v) z,
+    \end{cases},
+\end{equation}
+A questo punto, vediamo che la condizione che per $v \to 0$ la trasformazione tenda all'identità impone che
+\begin{align}
+    &\Lambda_{tt}(0) = 1, & &\Lambda_{tx}(0) = 0, & &\Lambda_{xt}(0) = 0, \\
+    &\Lambda_{yy}(0) = 1, & &\Lambda_{zz}(0) = 1.
+\end{align}
+Imponiamo, a questo punto, la $\circled{2}$, ovvero che la propagazione di un raggio di luce conservi la quantità, nei due sistemi di riferimento, di $c^2 t^2 - x^2 - y^2 - z^2 = 0$:
+\begin{align}
+    c^2 t^2 - (x^2 + y^2 + z^2) &= c^2 t'^2 - (x'^2 + y'^2 + z'^2) = \\
+    &= c^2 (\Lambda_{tt}^2(v) t^2 + \Lambda_{tx}^2(v) x^2 - 2\Lambda_{tt}(v)\Lambda_{tx}(v)tx) \\
+    &- (\Lambda_{tt}^2(v) v^2 t^2 + \Lambda_{tt}^2(v) x^2 - 2 \Lambda_{tt}^2(v) v xt) - \Lambda_{yy}^2 y^2 - \Lambda_{zz}^2 z^2
+\end{align}
+Espandendo il secondo termine ed eguagliando i coefficienti del polinomio che otteniamo si ha che
+\begin{equation}
+\begin{cases}
+c^2 \Lambda_{tt}^2 - v^2 \Lambda_{tt}^2 = c^2 \\
+c^2 \Lambda_{tx}^2 - \Lambda_{tt}^2 = -1 \\
+c^2 \Lambda_{tt} \Lambda_{tx} + v \Lambda_{tt}^2 = 0 \\
+\Lambda_{yy}^2 = 1 \\
+\Lambda_{zz}^2 = 1 \\
+\end{cases}
+\end{equation}
+E' facile vedere che dalla terza e quarta equazione, segue necessariamente che
+\begin{align}
+    &\Lambda_{yy}(v)=1 & &\Lambda_{zz}(v) = 1,
+\end{align}
+e la soluzione negativa è da rigettare per poter diventare l'identità per $v \to 0$. Si vede dalla prima equazione che
+\begin{equation}
+    (c^2 - v^2) \Lambda^2_{tt} = c^2 \implies \Lambda^2_{tt} = \frac{1}{1 - \frac{v^2}{c^2}} \implies \Lambda_{tt} = \frac{1}{\sqrt{1-\frac{v^2}{c^2}}},
+\end{equation}
+dove si osservi che la soluzione negativa è da rigettare sempre perché altrimenti non si ridurrebbe all'identità per $v \to 0$. Dalla terza equazione si ha che possiamo dividere tutto
+per $\Lambda_{tt}(v)$ in quanto sappiamo che è sempre diverso da $0$, dunque
+\begin{equation}
+    c^2 \Lambda_{tx} + v \Lambda_{tt} = 0 \implies \Lambda_{tx} = - \frac{v}{c^2} \Lambda_{tt}.
+\end{equation}
+Segue che le trasformazioni fra questi due sistemi sono dati da
+\begin{equation}
+    \begin{cases}
+        t' = \gamma(v)(t - \frac{\beta}{c}x) \\
+        x' = \gamma(v)(x - \beta c t) \\
+        y' = y \\
+        z' = z \\
+    \end{cases},
+\end{equation}
+dove abbiamo posto $\gamma(v) = \Lambda_{tt}(v) = \frac{1}{\sqrt{1-\frac{v^2}{c^2}}}$ e $\beta = \frac{v}{c}$.
+
+\section{Il formalismo della relatività ristretta}
+
+Abbiamo visto come un evento possa essere rappresentato da un vettore 4-dimensionale, dove la prima componente è quella \emph{temporale} e le altre sono quelle \emph{spaziali}. Formalmenete, scriveremo che
+\begin{equation}
+    x^\mu = \begin{pmatrix}
+        ct \\
+        x \\
+        y \\
+        z
+    \end{pmatrix},
+\end{equation}
+e sappiamo che, fra sistemi di riferimento, questo vettore trasforma come
+\begin{equation}
+    (x')^\mu = \Lambda^\mu_\nu x^\nu,
+\end{equation}
+dove $\Lambda^\mu_\nu = \frac{\partial x'^\mu}{\partial x^\nu}$ e coincide con la matrice della trasformazione di Lorentz (per adesso che siamo in relatività ristretta).
+Diremo che questo vettore che identifica un evento è il $4-$vettore $4-$posizione e, da questo, è possibile dare quella di \emph{vettore controvariante},
+
+\begin{definition}[$4-$vettore controvariante]
+    Diremo che un vettore $4-$dimensionale è un $4-$vettore controvariante se trasforma come la $4-$posizione.
+\end{definition}
+
+Dati due vettori, l'operazione che vorremmo fare è quella di prendere la loro norma relativistica: questo si fa introducendo il tensore metrico, che in relatività ristretta è rappresentato dalla seguente matrice
+\begin{equation}
+    g_{\mu \nu} = \begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & -1 & 0 & 0 \\
+        0 & 0 & -1 & 0 \\
+        0 & 0 & 0 & -1
+    \end{pmatrix},
+\end{equation}
+da cui segue che, presi due $4-$vettori $A^\mu$ e $B^\nu$ allora
+$$
+    A^\mu g_{\mu \nu} B^\nu = A^\mu B_\mu = A_\nu B^\nu,
+$$
+dove abbiamo identificato con $A_\nu \stackrel{g_{\mu \nu} = g_{\nu \mu}}{=} g_{\nu \mu} A^\mu$ o $B_\mu = g_{\mu \nu} B^\nu$. Questi $4-$vettori ottenuti, come vedete, sono stati riportanti con l'indice in basso: questo perché
+questi vettori sono dei \emph{$4-$vettori covarianti}, che trasformano diversamente rispetto a quelli controvarianti.
